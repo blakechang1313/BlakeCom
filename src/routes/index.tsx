@@ -40,6 +40,19 @@ const projects = [
       "Teaching robots new tasks from just five human demonstrations, with less than five minutes from data collection to deployment.",
     website: "https://steertuning.github.io/",
     paper: "https://arxiv.org/abs/2610.18711",
+    authors: [
+      { name: "Billy Yan", url: "https://billy-yibo-yan.github.io/" },
+      { name: "Isaac Tu", url: "https://www.linkedin.com/in/isaactu7/", equalContribution: true },
+      { name: "Kelly Lee", url: "https://kelly-yingchi-lee.github.io/", equalContribution: true },
+      { name: "Blake Chang", url: "https://blakechang.com/" },
+      { name: "Kenny Ma", url: "https://kmang0.github.io/KMAWeb/" },
+      { name: "Kanad Patel", url: "https://kanadpatel.vercel.app/" },
+      { name: "Dhawal Kabra", url: "https://www.linkedin.com/in/dhawal-kabra-850775229/" },
+      { name: "Neer Patel", url: "https://neerpatel.vercel.app/" },
+      { name: "Kevin Wu", url: "https://kevinywu.github.io/" },
+      { name: "Lerrel Pinto", url: "https://www.lerrelpinto.com/" },
+      { name: "Irmak Guzey", url: "https://irmakguzey.github.io/" },
+    ],
   },
 ];
 
@@ -252,6 +265,22 @@ function Projects() {
                 {project.title}
               </h3>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{project.blurb}</p>
+              <p className="mt-3 text-xs leading-6 text-muted-foreground">
+                {project.authors.map((author, index) => (
+                  <span key={author.name}>
+                    {index > 0 && ", "}
+                    <a
+                      href={author.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`transition-colors hover:text-primary hover:underline ${author.name === "Blake Chang" ? "font-semibold text-foreground" : ""}`}
+                    >
+                      {author.name}
+                    </a>
+                    {author.equalContribution && <sup>*</sup>}
+                  </span>
+                ))}
+              </p>
               <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
                 <a
                   href={project.website}
