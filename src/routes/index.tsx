@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
 
 import heroRobot from "@/assets/hero-robot.jpg";
-import project1 from "@/assets/project-1.jpg";
+import steertuning from "@/assets/steertuning.jpg";
 import project2 from "@/assets/project-2.jpg";
 import project3 from "@/assets/project-3.jpg";
 
@@ -32,11 +32,14 @@ export const Route = createFileRoute("/")({
 const projects = [
   {
     id: "01",
-    title: "releasing soon",
-    tag: "TBA",
+    title: "Steertuning Policies from a Few Human Videos",
+    tag: "Robot Learning · arXiv",
     year: "2026",
-    img: project1,
-    blurb: "TBA",
+    img: steertuning,
+    blurb:
+      "Teaching robots new tasks from just five human demonstrations, with less than five minutes from data collection to deployment.",
+    website: "https://steertuning.github.io/",
+    paper: "https://arxiv.org/abs/2610.18711",
   },
 ];
 
@@ -231,12 +234,12 @@ function Projects() {
             {...reveal}
             className="group grid gap-6 sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1.7fr)] sm:items-start"
           >
-            <div className="aspect-[4/3] overflow-hidden rounded-md border border-border bg-card">
+            <div className="aspect-video overflow-hidden rounded-md border border-border bg-card">
               <img
                 src={project.img}
                 alt={project.title}
-                width={640}
-                height={480}
+                width={1920}
+                height={1080}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
@@ -249,13 +252,26 @@ function Projects() {
                 {project.title}
               </h3>
               <p className="mt-3 text-sm leading-6 text-muted-foreground">{project.blurb}</p>
-              <a
-                href="#contact"
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
-              >
-                Case study
-                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-              </a>
+              <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
+                <a
+                  href={project.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                >
+                  Project website
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+                <a
+                  href={project.paper}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                >
+                  arXiv paper
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </a>
+              </div>
             </div>
           </motion.article>
         ))}

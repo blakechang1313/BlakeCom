@@ -8,6 +8,10 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   tanstackStart: {
+    // The router's generated imports do not escape apostrophes in local paths.
+    router: process.cwd().includes("'")
+      ? { codeSplittingOptions: { defaultBehavior: [] } }
+      : {},
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
